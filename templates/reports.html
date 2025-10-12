@@ -1,0 +1,275 @@
+{% extends "base.html" %} {% block title %}Reports & Analytics{% endblock %} {%
+block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="h4 mb-0">Reports & Analytics</h2>
+  <div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-sm btn-success">
+      <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Grade Distribution -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white border-0">
+        <h5 class="card-title mb-0">Grade Distribution</h5>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th>Students</th>
+                <th>Percentage</th>
+                <th width="40%">Distribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for grade in grade_distribution %} {% set grade_count =
+              grade.grade_count %} {% set grade_percentage = (grade_count /
+              total_students * 100) if total_students > 0 else 0 %}
+              <tr>
+                <td><strong>{{ grade.grade }}</strong></td>
+                <td>{{ grade_count }}</td>
+                <td>{{ "%.1f"|format(grade_percentage) }}%</td>
+                <td>
+                  <div class="progress" style="height: 8px">
+                    <div
+                      class="progress-bar grade-progress-bar"
+                      data-grade="{{ grade.grade }}"
+                      style="width: {{ grade_percentage }}%"
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Distribution -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white border-0">
+        <h5 class="card-title mb-0">Certificate Status</h5>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Count</th>
+                <th>Percentage</th>
+                <th width="40%">Distribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for status in status_distribution %} {% set status_count =
+              status.status_count %} {% set status_percentage = (status_count /
+              total_students * 100) if total_students > 0 else 0 %}
+              <tr>
+                <td>
+                  <span
+                    class="badge {% if status.status_group == 'Sent' %}bg-success {% elif status.status_group == 'Failed' %}bg-danger {% else %}bg-warning{% endif %}"
+                  >
+                    {{ status.status_group }}
+                  </span>
+                </td>
+                <td>{{ status_count }}</td>
+                <td>{{ "%.1f"|format(status_percentage) }}%</td>
+                <td>
+                  <div class="progress" style="height: 8px">
+                    <div
+                      class="progress-bar status-progress-bar"
+                      data-status="{{ status.status_group }}"
+                      style="width: {{ status_percentage }}%"
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="col-12">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white border-0">
+        <h5 class="card-title mb-0">Recent Activity</h5>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Grade</th>
+                <th>Status</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for activity in recent_activity %}
+              <tr>
+                <td>{{ activity.name }}</td>
+                <td>
+                  <span
+                    class="badge {% if activity.grade == 'A+' %}bg-success {% elif activity.grade == 'A' %}bg-info {% elif activity.grade == 'B' %}bg-primary {% elif activity.grade == 'C' %}bg-warning {% elif activity.grade == 'D' %}bg-orange {% else %}bg-secondary{% endif %}"
+                  >
+                    {{ activity.grade }}
+                  </span>
+                </td>
+                <td>
+                  {% if activity.status == 'Sent' %}
+                  <span class="badge bg-success">Sent</span>
+                  {% elif activity.status and 'Failed' in activity.status %}
+                  <span class="badge bg-danger">Failed</span>
+                  {% else %}
+                  <span class="badge bg-warning">Not Sent</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if activity.sent_at %} {{
+                  activity.sent_at.strftime('%d-%m-%Y %H:%M') }} {% else %} Not
+                  sent {% endif %}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" class="text-center py-3 text-muted">
+                  No recent activity
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Options -->
+  <div class="col-12">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white border-0">
+        <h5 class="card-title mb-0">Export Data</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <button
+              class="btn btn-outline-success w-100"
+              onclick="exportData('csv')"
+            >
+              <i class="bi bi-file-earmark-spreadsheet me-2"></i>Export as CSV
+            </button>
+          </div>
+          <div class="col-md-4">
+            <button
+              class="btn btn-outline-primary w-100"
+              onclick="exportData('excel')"
+            >
+              <i class="bi bi-file-earmark-excel me-2"></i>Export as Excel
+            </button>
+          </div>
+          <div class="col-md-4">
+            <button
+              class="btn btn-outline-info w-100"
+              onclick="generateReport()"
+            >
+              <i class="bi bi-graph-up me-2"></i>Generate Report
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .bg-orange {
+    background-color: #fd7e14 !important;
+  }
+
+  /* Progress bar colors based on grade */
+  .grade-progress-bar[data-grade="A+"] {
+    background-color: #28a745 !important;
+  }
+  .grade-progress-bar[data-grade="A"] {
+    background-color: #17a2b8 !important;
+  }
+  .grade-progress-bar[data-grade="B"] {
+    background-color: #007bff !important;
+  }
+  .grade-progress-bar[data-grade="C"] {
+    background-color: #ffc107 !important;
+  }
+  .grade-progress-bar[data-grade="D"] {
+    background-color: #fd7e14 !important;
+  }
+  .grade-progress-bar[data-grade="F"] {
+    background-color: #dc3545 !important;
+  }
+
+  /* Progress bar colors based on status */
+  .status-progress-bar[data-status="Sent"] {
+    background-color: #28a745 !important;
+  }
+  .status-progress-bar[data-status="Failed"] {
+    background-color: #dc3545 !important;
+  }
+  .status-progress-bar[data-status="Not Sent"] {
+    background-color: #ffc107 !important;
+  }
+</style>
+
+<script>
+  // Set progress bar colors after page load
+  document.addEventListener("DOMContentLoaded", function () {
+    // Grade progress bars
+    document.querySelectorAll(".grade-progress-bar").forEach((bar) => {
+      const grade = bar.getAttribute("data-grade");
+
+      // Color is already set via CSS, but we can also set it via JS if needed
+      if (grade === "A+") bar.style.backgroundColor = "#28a745";
+      else if (grade === "A") bar.style.backgroundColor = "#17a2b8";
+      else if (grade === "B") bar.style.backgroundColor = "#007bff";
+      else if (grade === "C") bar.style.backgroundColor = "#ffc107";
+      else if (grade === "D") bar.style.backgroundColor = "#fd7e14";
+      else bar.style.backgroundColor = "#dc3545";
+    });
+
+    // Status progress bars
+    document.querySelectorAll(".status-progress-bar").forEach((bar) => {
+      const status = bar.getAttribute("data-status");
+
+      if (status === "Sent") bar.style.backgroundColor = "#28a745";
+      else if (status === "Failed") bar.style.backgroundColor = "#dc3545";
+      else bar.style.backgroundColor = "#ffc107";
+    });
+  });
+
+  function exportData(format) {
+    alert(
+      `Exporting data as ${format.toUpperCase()}... This feature will be implemented soon.`
+    );
+  }
+
+  function generateReport() {
+    alert(
+      "Generating comprehensive report... This feature will be implemented soon."
+    );
+  }
+</script>
+{% endblock %}

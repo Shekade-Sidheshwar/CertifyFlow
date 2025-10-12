@@ -1,0 +1,110 @@
+{% extends "base.html" %} {% block title %}Upload Students Excel{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-3">Upload Student Excel</h4>
+
+        <p class="text-muted small">
+          Excel must contain columns: <b>Name</b>, <b>Email</b>,
+          <b>Percentage</b> (case-sensitive column names).
+        </p>
+
+        <form
+          method="post"
+          action="{{ url_for('upload_excel') }}"
+          enctype="multipart/form-data"
+          id="uploadForm"
+        >
+          <div class="mb-3">
+            <label for="excelFile" class="form-label">Select Excel File</label>
+            <input
+              name="excel_file"
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              class="form-control"
+              required
+              id="excelFile"
+            />
+            <div class="form-text">Supported formats: .xlsx, .xls, .csv</div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary" id="uploadBtn">
+              <i class="bi bi-upload me-2"></i>Upload & Process
+            </button>
+            <a
+              class="btn btn-outline-secondary"
+              href="{{ url_for('students_all') }}"
+            >
+              <i class="bi bi-list-ul me-2"></i>View Students
+            </a>
+            <a class="btn btn-outline-info ms-auto" href="#">
+              <i class="bi bi-download me-2"></i>Sample Format
+            </a>
+          </div>
+        </form>
+
+        <!-- Quick Status Info -->
+        <div class="mt-4 alert alert-info">
+          <h6 class="alert-heading">
+            <i class="bi bi-info-circle me-2"></i>Processing Information
+          </h6>
+          <ul class="mb-0 small">
+            <li>After upload, you'll be redirected to the Students page</li>
+            <li>
+              Processing happens in the background - you can continue using the
+              system
+            </li>
+            <li>Check the Students page to see real-time updates</li>
+            <li>Certificates are automatically generated and emailed</li>
+          </ul>
+        </div>
+
+        <hr />
+        <h6 class="mt-3">Excel Format Requirements</h6>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>John Doe</td>
+                <td>john@example.com</td>
+                <td>A+</td>
+              </tr>
+              <tr>
+                <td>Jane Smith</td>
+                <td>jane@example.com</td>
+                <td>A</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const uploadForm = document.getElementById("uploadForm");
+    const uploadBtn = document.getElementById("uploadBtn");
+
+    uploadForm.addEventListener("submit", function () {
+      // Show loading state
+      uploadBtn.disabled = true;
+      uploadBtn.innerHTML =
+        '<i class="bi bi-hourglass-split me-2"></i>Uploading...';
+
+      // The form will submit and redirect automatically
+    });
+  });
+</script>
+{% endblock %}

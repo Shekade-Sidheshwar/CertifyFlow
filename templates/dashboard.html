@@ -1,0 +1,238 @@
+{% extends "base.html" %} {% block title %}Dashboard | JSPM's RSCOE{% endblock
+%} {% block content %}
+
+<link rel="stylesheet" href="/static/css/dashboard.css" />
+
+<!-- College Header -->
+<div class="college-header text-center mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center">
+    <div class="header-container">
+      <!-- Left Image -->
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Dashboard Overview</h2>
+    <div>
+      <a
+        href="{{ url_for('upload_excel') }}"
+        class="btn btn-sm btn-success me-2"
+      >
+        <i class="bi bi-upload me-1"></i>Upload Excel
+      </a>
+      <a
+        href="{{ url_for('manage_template') }}"
+        class="btn btn-sm btn-secondary me-2"
+      >
+        <i class="bi bi-file-earmark-pdf me-1"></i>Manage Template
+      </a>
+      <a href="{{ url_for('reports') }}" class="btn btn-sm btn-info">
+        <i class="bi bi-graph-up me-1"></i>Reports
+      </a>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <a
+        href="{{ url_for('students_filtered', filter='all') }}"
+        class="text-decoration-none text-dark"
+      >
+        <div class="card shadow-sm p-3 hover-shadow border-0">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1 text-muted">Total Students</h6>
+              <h3 class="mb-0">{{ total }}</h3>
+            </div>
+            <div class="text-primary">
+              <i class="bi bi-people-fill" style="font-size: 32px"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a
+        href="{{ url_for('students_filtered', filter='sent') }}"
+        class="text-decoration-none text-dark"
+      >
+        <div class="card shadow-sm p-3 hover-shadow border-0">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1 text-muted">Certificates Sent</h6>
+              <h3 class="mb-0 text-success">{{ sent }}</h3>
+            </div>
+            <div class="text-success">
+              <i class="bi bi-envelope-check-fill" style="font-size: 32px"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a
+        href="{{ url_for('students_filtered', filter='not_sent') }}"
+        class="text-decoration-none text-dark"
+      >
+        <div class="card shadow-sm p-3 hover-shadow border-0">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1 text-muted">Pending</h6>
+              <h3 class="mb-0 text-warning">{{ not_sent }}</h3>
+            </div>
+            <div class="text-warning">
+              <i
+                class="bi bi-envelope-exclamation-fill"
+                style="font-size: 32px"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a
+        href="{{ url_for('verify_certificate') }}"
+        target="_blank"
+        class="text-decoration-none text-dark"
+      >
+        <div class="card shadow-sm p-3 hover-shadow border-0">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1 text-muted">Verification</h6>
+              <h3 class="mb-0 text-info">Public</h3>
+            </div>
+            <div class="text-info">
+              <i class="bi bi-shield-check" style="font-size: 32px"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Grade Distribution -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-0">
+          <h5 class="card-title mb-0">Grade Distribution</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Grade</th>
+                  <th>Count</th>
+                  <th>Percentage</th>
+                  <th width="40%">Chart</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for grade in grade_distribution %} {% set grade_count =
+                grade.grade_count %} {% set grade_percentage = (grade_count /
+                total * 100) if total > 0 else 0 %}
+                <tr>
+                  <td><strong>{{ grade.grade }}</strong></td>
+                  <td>{{ grade_count }}</td>
+                  <td>{{ "%.1f"|format(grade_percentage) }}%</td>
+                  <td>
+                    <div class="progress" style="height: 8px">
+                      <div
+                        class="progress-bar {% if grade.grade == 'A+' %}bg-success {% elif grade.grade == 'A' %}bg-info {% elif grade.grade == 'B' %}bg-primary {% elif grade.grade == 'C' %}bg-warning {% elif grade.grade == 'D' %}bg-orange {% else %}bg-danger{% endif %}"
+                        style="width: {{ grade_percentage }}%"
+                      ></div>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-0">
+          <h5 class="card-title mb-0">Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-2">
+            <div class="col-6">
+              <a
+                href="{{ url_for('upload_excel') }}"
+                class="btn btn-outline-success w-100 mb-2 py-2"
+              >
+                <i class="bi bi-upload me-2"></i>Upload Excel
+              </a>
+            </div>
+            <div class="col-6">
+              <a
+                href="{{ url_for('students_filtered', filter='all') }}"
+                class="btn btn-outline-primary w-100 mb-2 py-2"
+              >
+                <i class="bi bi-list-ul me-2"></i>View Students
+              </a>
+            </div>
+            <div class="col-6">
+              <a
+                href="{{ url_for('manage_template') }}"
+                class="btn btn-outline-secondary w-100 mb-2 py-2"
+              >
+                <i class="bi bi-file-earmark-pdf me-2"></i>Manage Template
+              </a>
+            </div>
+            <div class="col-6">
+              <a
+                href="{{ url_for('reports') }}"
+                class="btn btn-outline-info w-100 mb-2 py-2"
+              >
+                <i class="bi bi-graph-up me-2"></i>View Reports
+              </a>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="text-center">
+            <a
+              href="{{ url_for('verify_certificate') }}"
+              target="_blank"
+              class="btn btn-outline-dark"
+            >
+              <i class="bi bi-shield-check me-2"></i>Public Verification Portal
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .hover-shadow:hover {
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+      transform: translateY(-2px);
+      transition: all 0.2s ease-in-out;
+    }
+    .bg-orange {
+      background-color: #fd7e14 !important;
+    }
+
+    /* Responsive College Header */
+    @media (max-width: 768px) {
+      .college-header .d-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+  {% endblock %}
+</div>

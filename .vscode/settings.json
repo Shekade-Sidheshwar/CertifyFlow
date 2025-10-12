@@ -1,0 +1,28 @@
+
+{
+  "files.associations": {
+    "**/templates/*.html": "jinja-html",
+    "**/templates/*.htm": "jinja-html",
+    "**/templates/*": "jinja-html",
+    "*.html": "html",
+    "*.jinja": "jinja-html",
+    "*.jinja2": "jinja-html"
+  },
+  "emmet.includeLanguages": {
+    "jinja-html": "html",
+    "jinja": "html",
+    "html": "html"
+  },
+  "css.validate": false,
+  "less.validate": false,
+  "scss.validate": false,
+  "javascript.validate.enable": false,
+  "html.validate.scripts": false,
+  "html.validate.styles": false,
+  "editor.quickSuggestions": {
+    "strings": true,
+    "other": true,
+    "comments": false
+  },
+  "java.format.settings.url": "Python: Select Formatter"
+}

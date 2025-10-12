@@ -1,0 +1,195 @@
+/* Dashboard specific styles */
+
+/* Stat cards */
+.stat-card {
+    border-left: 4px solid;
+    transition: all 0.3s ease;
+}
+
+.stat-card.total {
+    border-left-color: var(--accent-color);
+}
+
+.stat-card.sent {
+    border-left-color: var(--success-color);
+}
+
+.stat-card.pending {
+    border-left-color: var(--warning-color);
+}
+
+.stat-card.verified {
+    border-left-color: var(--primary-color);
+}
+
+/* Chart containers */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Quick action buttons */
+.quick-action-btn {
+    border: 2px dashed #dee2e6;
+    transition: all 0.3s ease;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #6c757d;
+}
+
+.quick-action-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+/* Activity timeline */
+.activity-timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #e9ecef;
+}
+
+.activity-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.activity-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    border: 2px solid white;
+}
+
+.activity-item.success::before {
+    background-color: var(--success-color);
+}
+
+.activity-item.warning::before {
+    background-color: var(--warning-color);
+}
+
+.activity-item.danger::before {
+    background-color: var(--danger-color);
+}
+
+/* Grade badges with consistent sizing */
+.grade-badge {
+    min-width: 40px;
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+/* Status indicators */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+.status-online {
+    background-color: var(--success-color);
+}
+
+.status-offline {
+    background-color: var(--danger-color);
+}
+
+.status-pending {
+    background-color: var(--warning-color);
+}
+
+/* Dashboard grid layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Metric counters */
+.metric-counter {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+}
+
+/* Responsive metric cards */
+@media (max-width: 576px) {
+    .metric-counter {
+        font-size: 2rem;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .card {
+        background-color: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .table {
+        color: #e2e8f0;
+    }
+    
+    .table-hover tbody tr:hover {
+        color: #e2e8f0;
+        background-color: #4a5568;
+    }
+}
+
+ .logo-img {
+      height: 95px;          /* Recommended height */
+      width: 95px;           /* Keep square for perfect circle */
+      object-fit: cover; 
+         margin-left: -3px;    /* Scale image without distortion */
+      border-radius: 50%;    /* Makes it circular */
+      border: 2px solid black; /* Black border */
+      padding: 5px;          /* Optional spacing inside border */
+      background-color: white; /* Optional: better contrast */
+  }
+
+  .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 269px;
+      border-bottom: 1px solid #ccc; /* optional separator */
+  }
+
+  .center-text {
+      flex-grow: 1;
+      text-align: center;
+  }
