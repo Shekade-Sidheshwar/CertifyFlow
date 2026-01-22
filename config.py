@@ -1,19 +1,26 @@
+import os
+
+# Database configuration - uses environment variables with sensible defaults
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "Sidheshwar@123",
-    "database": "automation_certificates"
+    "host": os.environ.get("DB_HOST", "localhost"),
+    "port": int(os.environ.get("DB_PORT", 3306)),
+    "user": os.environ.get("DB_USER", "root"),
+    "password": os.environ.get("DB_PASSWORD", ""),
+    "database": os.environ.get("DB_NAME", "automation_certificates")
 }
 
+# Mail configuration - uses environment variables
 MAIL_CONFIG = {
-    "EMAIL": "jspmrscoemca@gmail.com",
-    "PASSWORD": ""  # Use Gmail app password
+    "EMAIL": os.environ.get("MAIL_EMAIL", ""),
+    "PASSWORD": os.environ.get("MAIL_PASSWORD", "")
 }
 
-# official app password. hyni oydk irln rqwy
-#kiim unzx cgvu xeyh ajay
+# Gmail configuration for email_service.py compatibility
+GMAIL_CONFIG = {
+    "SENDER_EMAIL": os.environ.get("MAIL_EMAIL", ""),
+    "SENDER_PASSWORD": os.environ.get("MAIL_PASSWORD", "")
+}
 
-#wfiutfqlwfuermru my
 # App settings
 APP_CONFIG = {
     "MAX_FILE_SIZE": 16 * 1024 * 1024,  # 16MB
