@@ -1,0 +1,70 @@
+# CertifyFlow - Docker Compose Configuration
+# Run with: docker compose up
+
+services:
+  # MySQL Database Service
+  db:
+    image: mysql:8.0
+    container_name: certifyflow-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-certifyflow123}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-automation_certificates}
+      MYSQL_USER: ${MYSQL_USER:-certifyflow}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-certifyflow123}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-certifyflow123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - certifyflow-network
+
+  # Flask Application Service  
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: certifyflow-app
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    environment:
+      # Database configuration
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER:-certifyflow}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-certifyflow123}
+      DB_NAME: ${MYSQL_DATABASE:-automation_certificates}
+      
+      # Email configuration (optional - works without email)
+      MAIL_EMAIL: ${MAIL_EMAIL:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      
+      # Flask configuration
+      FLASK_ENV: ${FLASK_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:-supersecretkey-change-in-production}
+    volumes:
+      # Persist uploaded files and certificates
+      - ./uploads:/app/uploads
+      - ./static/certificates:/app/static/certificates
+      - ./static/templates:/app/static/templates
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - certifyflow-network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  certifyflow-network:
+    driver: bridge

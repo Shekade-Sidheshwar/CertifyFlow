@@ -1,0 +1,58 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv
+venv/
+ENV/
+env/
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Docker
+Dockerfile*
+docker-compose*
+.docker
+
+# Environment files (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# Documentation
+*.md
+docs/
+
+# Logs
+*.log
+logs/
+
+# Test files
+tests/
+test_*.py
+*_test.py
+
+# macOS
+.DS_Store
+
+# Uploads (mounted as volume)
+uploads/*
+!uploads/.gitkeep
+
+# Generated certificates (mounted as volume)
+static/certificates/*
+!static/certificates/README.md
+
+# User templates (mounted as volume)
+static/templates/*
+!static/templates/.gitkeep

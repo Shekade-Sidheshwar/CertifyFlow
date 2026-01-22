@@ -3,6 +3,60 @@
 🚀 Overview
 CertifyFlow transforms manual certificate distribution into an efficient, automated digital workflow. Process thousands of certificates in minutes with real-time tracking, automated email delivery, and secure verification systems.
 
+## 🐳 Quick Start with Docker
+
+**Run with a single command - no setup required!**
+
+```bash
+docker compose up
+```
+
+That's it! The application will be available at **http://localhost:5000**
+
+### Default Login Credentials
+- **Email:** `admin@certifyflow.com`
+- **Password:** `admin123`
+
+> ⚠️ **Important:** Change the default password after first login!
+
+### Requirements
+- [Docker](https://docs.docker.com/get-docker/) (includes Docker Compose)
+
+### Optional: Custom Configuration
+
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit `.env` to customize:
+   - Database credentials
+   - Email settings (for sending certificates)
+   - Secret key for sessions
+
+### Docker Commands
+
+| Command | Description |
+|---------|-------------|
+| `docker compose up` | Start the application |
+| `docker compose up -d` | Start in background (detached) |
+| `docker compose down` | Stop the application |
+| `docker compose down -v` | Stop and remove all data |
+| `docker compose logs -f` | View logs |
+| `docker compose build --no-cache` | Rebuild after changes |
+
+### Email Configuration (Optional)
+
+To enable email sending, set these in your `.env` file:
+```
+MAIL_EMAIL=your-email@gmail.com
+MAIL_PASSWORD=your-gmail-app-password
+```
+
+For Gmail, [create an App Password](https://myaccount.google.com/apppasswords) instead of using your regular password.
+
+---
+
 ✨ Features
 
 🎯 Core Functionality
@@ -48,3 +102,4 @@ Services & APIs
 SMTP/Gmail API - Email delivery
 MySQL Connector - Database operations
 Werkzeug - Security and utilities
+

@@ -1,7 +1,7 @@
 import os
 import base64
 import smtplib
-from email.mime.text import MimeText
+from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.application import MIMEApplication
 import mimetypes
@@ -10,8 +10,8 @@ import traceback
 
 class EmailService:
     def __init__(self):
-        self.sender_email = GMAIL_CONFIG["SENDER_EMAIL"]
-        self.sender_password = os.getenv("GMAIL_APP_PASSWORD", "wfiutfqlwfuermru")
+        self.sender_email = GMAIL_CONFIG.get("SENDER_EMAIL", "")
+        self.sender_password = GMAIL_CONFIG.get("SENDER_PASSWORD", "") or os.getenv("GMAIL_APP_PASSWORD", "")
     
     def send_email_smtp(self, to, subject, body, attachment_path=None):
         """Send email using SMTP (simpler alternative to Gmail API)"""
