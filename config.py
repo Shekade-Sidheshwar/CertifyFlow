@@ -6,7 +6,7 @@ DB_CONFIG = {
 }
 
 MAIL_CONFIG = {
-    "EMAIL": "jspmrscoemca@gmail.com",
+    "EMAIL": ""#use your email to send the mails from this email,
     "PASSWORD": ""  # Use Gmail app password
 }
 
