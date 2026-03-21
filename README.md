@@ -48,3 +48,7 @@ Services & APIs
 SMTP/Gmail API - Email delivery
 MySQL Connector - Database operations
 Werkzeug - Security and utilities
+
+
+
+
